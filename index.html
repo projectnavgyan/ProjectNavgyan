@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Navgyan - Empowering Underprivileged Children</title>
+    <meta name="description" content="Empowering underprivileged children in Greater Noida with social skills and civic responsibility through interactive sessions and mentorship.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4a90e2;
+            --accent-color: #f8b500;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero h1 {
+            font-weight: 700;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+        
+        .btn-primary-custom {
+            background: var(--accent-color);
+            border: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(248,181,0,0.3);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(248,181,0,0.4);
+            color: var(--dark);
+        }
+        
+        .btn-outline-light-custom {
+            border: 2px solid rgba(255,255,255,0.8);
+            color: white;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        /* Sections */
+        .section-padding {
+            padding: 90px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        /* Cards */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: none;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        /* Volunteer CTA */
+        .volunteer-cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 25px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(44,90,160,0.3);
+        }
+        
+        /* Footer */
+        .footer-social a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            background: var(--accent-color);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-graduation-cap me-2"></i>Project Navgyan
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#mission">Mission</a></li>
+					<li class="nav-item"><a class="nav-link" href="#donate">Support Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#volunteer">Volunteer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-7 text-center text-lg-start mb-5 mb-lg-0">
+                    <h1 class="display-3 fw-bold mb-4">Empowering Underprivileged Children</h1>
+                    <p class="lead mb-4">Developing essential social skills and civic responsibility through interactive sessions, activities, and mentorship in Greater Noida.</p>
+                    <div class="d-flex flex-column flex-lg-row gap-3 justify-content-center justify-content-lg-start">
+					    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8-PKMUFddjMvV7xxh5RyDoaAT9SMGGOtf0o0fayn3HBaerg/viewform?usp=sharing&ouid=108024030966723092139" target="_blank" class="btn btn-primary-custom btn-lg">
+					        <i class="fas fa-hands-helping me-2"></i>Apply Now
+					    </a>
+						<a href="#about" class="btn btn-outline-light-custom btn-lg">Learn More</a>
+					</div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="hero-graphic">
+                        <i class="fas fa-children fa-10x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h2 class="section-title text-center mb-5">About Project Navgyan</h2>
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto text-center">
+                            <p class="lead mb-4">
+                                We are a non-profit organization established in Greater Noida, Uttar Pradesh dedicated to 
+                                <strong>empowering underprivileged children</strong> by helping them develop essential social skills 
+                                and a strong sense of civic responsibility.
+                            </p>
+                            <p class="fs-5">
+                                Through <strong>interactive sessions, activities, and mentorship</strong>, we aim to nurture confident, 
+                                aware, and responsible individuals who can positively contribute to society.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Our Mission</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Social Skills Development</h4>
+                        <p>Building confidence and communication skills through group activities and peer interaction.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Civic Responsibility</h4>
+                        <p>Instilling values of community service and responsible citizenship from a young age.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Mentorship</h4>
+                        <p>Providing role models and guidance through dedicated volunteer mentors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	
+	<!-- Support Us Section -->
+    <section id="donate" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h2 class="section-title mb-4">Support Us</h2>
+                     <p class="lead mb-5">Help us empower more underprivileged children! Scan QR code to donate via any UPI Payments Software.</p>
+                
+                    <!-- QR Code Donation -->
+                    <div class="donate-qr-card mb-5 p-5 rounded-4 shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; max-width: 400px; margin: 0 auto;">
+                        <h4 class="mb-4"><i class="fas fa-qrcode me-2"></i>Scan to Donate</h4>
+                        <!-- REPLACE WITH YOUR FAMAPP QR CODE -->
+                        <img src="famapp-qr.jpg" alt="FamApp Donation QR Code" class="img-fluid rounded-3 mb-3 shadow" style="width: 250px; height: 250px; object-fit: cover;">
+                        <div class="text-center">
+                            <p class="mb-2"><strong>FamApp Donation</strong></p>
+                            <p class="small mb-0 opacity-90">Scan QR → Donate Instantly</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Support Message -->
+                <div class="row g-4 mt-5">
+                    <div class="col-md-4">
+                        <div class="text-center p-4 rounded-3 border" style="background: white;">
+                            <i class="fas fa-heart fa-3x text-danger mb-3"></i>
+                            <h5>₹100 = 10 Children</h5>
+                            <p class="small">Session materials</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-4 rounded-3 border" style="background: white;">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5>₹500 = 50 Children</h5>
+                            <p class="small">Monthly program</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-4 rounded-3 border" style="background: white;">
+                            <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                            <h5>₹1000+ = Hero!</h5>
+                            <p class="small">Sponsor a full drive</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-5 pt-4 border-top">
+                    <p class="lead mb-0">Thank you for supporting Project Navgyan! 🙏<br>
+                    <small class="opacity-75">Every donation brings smiles to children's faces</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Volunteer CTA Section -->
+    <section id="volunteer" class="volunteer-cta section-padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-5 fw-bold mb-4">Join Us as a Volunteer</h2>
+                    <p class="lead mb-5 fs-4">
+                        We are looking for <strong>passionate, empathetic, and committed volunteers</strong> who are eager to make a meaningful difference. 
+                        As a volunteer, you will have the opportunity to engage directly with children, facilitate learning experiences, 
+                        and be a part of a supportive and purpose-driven community.
+                    </p>
+                    <div class="d-flex flex-column flex-lg-row gap-3 justify-content-center">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8-PKMUFddjMvV7xxh5RyDoaAT9SMGGOtf0o0fayn3HBaerg/viewform?usp=sharing&ouid=108024030966723092139" target="_blank" class="btn btn-light btn-lg px-5 py-3 fs-5 fw-bold">
+						    <i class="fas fa-paper-plane me-2"></i>Apply Now
+						</a>
+                        <a href="https://www.youtube.com/@ProjectNavgyan" target="_blank" class="btn btn-outline-light btn-lg px-5 py-3 fs-5">
+                            Watch Our Impact <i class="fas fa-play ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title text-center mb-5">Get In Touch</h2>
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <h5><i class="fas fa-map-marker-alt me-2 text-primary"></i>Location</h5>
+                            <p class="mb-3">Greater Noida, Uttar Pradesh</p>
+                            
+                            <h5><i class="fab fa-linkedin me-2 text-primary"></i>LinkedIn</h5>
+                            <p><a href="https://www.linkedin.com/in/project-navgyan/" target="_blank" class="text-decoration-none">Project Navgyan</a></p>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <h5><i class="fab fa-youtube me-2 text-danger"></i>YouTube</h5>
+                            <p><a href="https://www.youtube.com/@ProjectNavgyan" target="_blank" class="text-decoration-none">@ProjectNavgyan</a></p>
+                            
+                            <h5><i class="fab fa-instagram me-2 text-danger"></i>Instagram</h5>
+                            <p><a href="https://www.instagram.com/project.navgyan/" target="_blank" class="text-decoration-none">@project.navgyan</a></p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="lead mb-0">
+                            If you believe in the power of education beyond textbooks and want to help shape a better future, 
+                            <strong>we would love to have you join us.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - UPDATED WITH COPYRIGHT 2026 -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-graduation-cap me-2"></i>Project Navgyan
+                    </h5>
+                    <p class="opacity-75">Empowering underprivileged children with social skills and civic responsibility. Making a difference, one child at a time.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="footer-social text-lg-end">
+                        <a href="https://www.linkedin.com/in/project-navgyan/" target="_blank" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@ProjectNavgyan" target="_blank" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.instagram.com/project.navgyan/" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4 pt-3 border-top border-secondary-subtle">
+                        <p class="mb-0 opacity-75">
+                            <strong>&copy; 2026 Project Navgyan.</strong> All rights reserved. | Greater Noida, Uttar Pradesh
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255,255,255,0.98)';
+            } else {
+                navbar.style.background = 'rgba(255,255,255,0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
